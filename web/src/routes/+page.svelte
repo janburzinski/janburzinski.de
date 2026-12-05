@@ -68,8 +68,15 @@
 				href="https://tu.berlin"
 				target="_blank"
 				rel="noopener noreferrer">TU Berlin</a
-			>, 21 years old. My passion for software was sparked by Minecraft. I've been building things
-			ever since.
+			>, 22 years old. I fell in love with software engineering when I built my first Minecraft
+			plugin, and I've been building things ever since.
+		</p>
+
+		<p>
+			software engineer at <a href="https://usenotra.com" target="_blank" rel="noopener noreferrer"
+				>notra</a
+			>, previously at
+			<a href="https://emdash.com" target="_blank" rel="noopener noreferrer">emdash</a>.
 		</p>
 
 		<div class="social-links">
@@ -195,7 +202,6 @@
 	.social-links {
 		display: flex;
 		gap: 1.25rem;
-		margin-top: 0.5rem;
 	}
 
 	.social-link {
