@@ -15,7 +15,7 @@
 		<div class="section">
 			<h2>Angaben gemäß § 5 TMG</h2>
 			<p>
-				Burzinski & Jaenisch GbR<br />
+				Jan Burzinski<br />
 				Burgunder Str. 1<br />
 				14197 Berlin<br />
 				Deutschland
