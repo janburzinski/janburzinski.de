@@ -73,8 +73,10 @@
 		</p>
 
 		<p>
-			software engineer at <a href="https://usenotra.com">notra</a>, previously at
-			<a href="https://emdash.com">emdash</a>.
+			software engineer at <a href="https://usenotra.com" target="_blank" rel="noopener noreferrer"
+				>notra</a
+			>, previously at
+			<a href="https://emdash.com" target="_blank" rel="noopener noreferrer">emdash</a>.
 		</p>
 
 		<div class="social-links">
