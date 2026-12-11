@@ -84,9 +84,9 @@
 		return x >= bounds.left && x <= bounds.right && y >= bounds.top && y <= bounds.bottom;
 	}
 
-	function activeBounds(rect: DOMRect): Bounds {
-		const left = expanded ? 0.38 : STAGE_ONE.x / FLOWER_SIZE.width;
-		const top = expanded ? 0.08 : STAGE_ONE.y / FLOWER_SIZE.height;
+	function flowerBounds(rect: DOMRect, wide: boolean): Bounds {
+		const left = wide ? 0.38 : STAGE_ONE.x / FLOWER_SIZE.width;
+		const top = wide ? 0.08 : STAGE_ONE.y / FLOWER_SIZE.height;
 		return {
 			left: rect.left + rect.width * left,
 			top: rect.top + rect.height * top,
@@ -97,12 +97,22 @@
 
 	onMount(() => {
 		if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-		reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+		const motion = matchMedia('(prefers-reduced-motion: reduce)');
+		reduceMotion = motion.matches;
 		enabled = true;
 
+		function onMotionChange(event: MediaQueryListEvent) {
+			reduceMotion = event.matches;
+			if (!reduceMotion) return;
+			cancelAnimationFrame(frameId);
+			frameId = 0;
+			progress = targetProgress();
+		}
+
 		function onMove(event: PointerEvent) {
-			if (active && svg) {
-				setActive(inside(activeBounds(svg.getBoundingClientRect()), event.clientX, event.clientY));
+			if (svg && (active || progress > 0)) {
+				const bounds = flowerBounds(svg.getBoundingClientRect(), expanded || progress > 1);
+				setActive(inside(bounds, event.clientX, event.clientY));
 				return;
 			}
 			setActive(
@@ -120,11 +130,13 @@
 
 		const onLeave = () => setActive(false);
 
+		motion.addEventListener('change', onMotionChange);
 		window.addEventListener('pointermove', onMove, { passive: true });
 		window.addEventListener('click', onClick);
 		document.documentElement.addEventListener('mouseleave', onLeave);
 
 		return () => {
+			motion.removeEventListener('change', onMotionChange);
 			window.removeEventListener('pointermove', onMove);
 			window.removeEventListener('click', onClick);
 			document.documentElement.removeEventListener('mouseleave', onLeave);
