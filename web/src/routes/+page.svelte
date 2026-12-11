@@ -2,6 +2,7 @@
 	import { Github, Mail, Linkedin, Sun, Moon, ArrowUpRight } from 'lucide-svelte';
 	import { onMount } from 'svelte';
 	import ContributionSection from '$lib/components/ContributionSection.svelte';
+	import HoverFlower from '$lib/components/HoverFlower.svelte';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -114,6 +115,8 @@
 		{/await}
 	</div>
 </div>
+
+<HoverFlower />
 
 <style>
 	.page {
